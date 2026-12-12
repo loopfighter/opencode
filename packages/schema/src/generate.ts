@@ -145,6 +145,9 @@ export const VideoProgress = Schema.Struct({
   totalWindows: Schema.Finite.pipe(optional),
   renderedSeconds: Schema.Finite.pipe(optional),
   etaSeconds: Schema.Finite.pipe(optional),
+  phase: Schema.String.pipe(optional).annotate(description("Provider-defined render phase, such as refining")),
+  refineStep: Schema.Finite.pipe(optional),
+  refineTotal: Schema.Finite.pipe(optional),
   previewUrls: Schema.Array(Schema.String)
     .pipe(optional)
     .annotate(description("Progressive preview videos that can be played before the final render completes")),

@@ -157,6 +157,9 @@ it.effect("persists and publishes live render progress and final media metadata"
         totalWindows: 5,
         renderedSeconds: 13,
         etaSeconds: 82,
+        phase: "refining",
+        refineStep: 2,
+        refineTotal: 4,
         previewUrls: ["https://video.test/window-1.mp4"],
       })
       const rendering = yield* eventually(
@@ -174,6 +177,9 @@ it.effect("persists and publishes live render progress and final media metadata"
         totalWindows: 5,
         renderedSeconds: 13,
         etaSeconds: 82,
+        phase: "refining",
+        refineStep: 2,
+        refineTotal: 4,
         previewUrls: ["https://video.test/window-1.mp4"],
       })
       expect([...(yield* Fiber.join(events))].map((event) => event.data)).toEqual([
@@ -184,6 +190,9 @@ it.effect("persists and publishes live render progress and final media metadata"
           totalWindows: 5,
           renderedSeconds: 13,
           etaSeconds: 82,
+          phase: "refining",
+          refineStep: 2,
+          refineTotal: 4,
           previewUrls: ["https://video.test/window-1.mp4"],
         },
       ])

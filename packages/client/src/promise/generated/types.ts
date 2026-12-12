@@ -917,6 +917,9 @@ export type GenerateVideoRunning = {
   totalWindows?: number
   renderedSeconds?: number
   etaSeconds?: number
+  phase?: string
+  refineStep?: number
+  refineTotal?: number
   previewUrls?: Array<string>
 }
 
@@ -2402,6 +2405,9 @@ export type ExperimentalVideoProgress = {
     totalWindows?: number
     renderedSeconds?: number
     etaSeconds?: number
+    phase?: string
+    refineStep?: number
+    refineTotal?: number
     previewUrls?: Array<string>
   }
 }

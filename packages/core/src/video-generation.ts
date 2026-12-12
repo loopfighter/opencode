@@ -135,10 +135,23 @@ const progress = (status: Extract<VideoStatus, { status: "running" }>): VideoPro
   totalWindows: status.totalWindows,
   renderedSeconds: status.renderedSeconds,
   etaSeconds: status.etaSeconds,
+  phase: status.phase,
+  refineStep: status.refineStep,
+  refineTotal: status.refineTotal,
   previewUrls: status.previewUrls,
 })
 
-const PROGRESS_KEYS = ["progress", "window", "totalWindows", "renderedSeconds", "etaSeconds", "previewUrls"] as const
+const PROGRESS_KEYS = [
+  "progress",
+  "window",
+  "totalWindows",
+  "renderedSeconds",
+  "etaSeconds",
+  "phase",
+  "refineStep",
+  "refineTotal",
+  "previewUrls",
+] as const
 
 /**
  * Each job is a record in kv under `video:<id>`, written once the provider accepted it, so a restart resumes polling.
